@@ -1,26 +1,164 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Design tokens: Smart Farming TOGA Tulip.
+ *
+ * Why white and light-only: kader read this panel outdoors on phones in direct sun,
+ * where pure white with near-black ink is the most legible pair. No theme toggle is shipped.
+ * Cards sit on white with a hairline border, never a shadow: depth is not information.
+ *
+ * Palette (2 core colors + reserved status colors):
+ *  - field green: brand, primary action, "Aman" state
+ *  - water blue: anything that measures water (tandon, debit, liter)
+ *  - amber / red: reserved for "Perlu Cek" / "Bahaya", always paired with icon + label
+ */
 
 :root {
+  --radius: 0.75rem;
+
+  /* Surfaces: one white page, white cards separated by a hairline */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1b1f1c;
+  --card: #ffffff;
+  --card-foreground: #16201a;
+  --popover: #ffffff;
+  --popover-foreground: #16201a;
+
+  /* Field green (primary). #146c43 on white = 6.4:1 */
+  --primary: #146c43;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e3f0e7;
+
+  /* Water blue: data about water only. #1d64a6 on white = 6.0:1 */
+  --water: #1d64a6;
+  --water-soft: #e2edf7;
+  --water-fill: #4d8fd0;
+
+  /* Quiet neutral fills for grouped rows. Slightly cool so green stays the only tint. */
+  --secondary: #f4f5f4;
+  --secondary-foreground: #1b1f1c;
+  --muted: #eef0ee;
+  /* #5b635e on white = 6.0:1 */
+  --muted-foreground: #5b635e;
+  --accent: #eceeec;
+  --accent-foreground: #1b1f1c;
+
+  --border: #e3e6e3;
+  --input: #c9cec9;
+  --ring: #146c43;
+
+  /* Status: Aman / Perlu Cek / Bahaya */
+  --ok: #157a44;
+  --ok-soft: #e1f2e6;
+  --warn: #8a5300;
+  --warn-mark: #d99a06;
+  --warn-soft: #fcefd2;
+  --danger: #b42318;
+  --danger-mark: #d63a2c;
+  --danger-soft: #fce6e2;
+  --destructive: #b42318;
+
+  /* Neutral for "no data / offline" marks */
+  --idle: #8b928c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-water: var(--water);
+  --color-water-soft: var(--water-soft);
+  --color-water-fill: var(--water-fill);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-mark: var(--warn-mark);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-mark: var(--danger-mark);
+  --color-danger-soft: var(--danger-soft);
+  --color-idle: var(--idle);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Google Sans everywhere (requested by the team): open, friendly letterforms and
+     unambiguous numerals that people already know from their phones. One family,
+     so hierarchy comes from size and weight, not from mixing typefaces. */
+  --font-sans: var(--font-google-sans), system-ui, sans-serif;
+  --font-display: var(--font-google-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  /* Every sensor reading uses fixed-width digits so live updates do not jitter. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="option"],
+  [role="slider"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
