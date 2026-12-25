@@ -296,3 +296,5 @@ Next.js 16 (App Router, Cache Components), TypeScript *strict*, font Google Sans
 - Membaca ulang data dari Firestore saat server dimulai.
 - Firmware ESP32 asli. Simulator mengikuti kontrak yang sama, jadi firmware cukup mematuhi topik dan payload di atas.
 - Data lahan RT 09, posisi bedeng, dan jenis tanaman per bedeng masih contoh. Sesuaikan di `lib/domain/sites.ts` setelah survei lapangan.
+
+Licenses by : Suki Liar Asli Karang Joang
